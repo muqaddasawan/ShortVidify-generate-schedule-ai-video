@@ -3,6 +3,8 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Sparkles, Video, Calendar, ArrowRight, Play, CheckCircle2 } from 'lucide-react';
+import { Show, UserButton } from '@clerk/nextjs';
+import Link from 'next/link';
 
 export default function LandingPage() {
   return (
@@ -23,8 +25,20 @@ export default function LandingPage() {
             <a href="#pricing" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Pricing</a>
           </div>
           <div className="flex items-center gap-4">
-            <Button variant="ghost" className="hidden sm:inline-flex">Log in</Button>
-            <Button className="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-6">Get Started</Button>
+            <Show when="signed-in">
+              <Link href="/dashboard">
+                <Button variant="ghost" className="font-medium">Dashboard</Button>
+              </Link>
+              <UserButton />
+            </Show>
+            <Show when="signed-out">
+              <Link href="/sign-in">
+                <Button variant="ghost" className="hidden sm:inline-flex">Log in</Button>
+              </Link>
+              <Link href="/sign-up">
+                <Button className="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-6">Get Started</Button>
+              </Link>
+            </Show>
           </div>
         </div>
       </nav>
@@ -73,9 +87,20 @@ export default function LandingPage() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Button size="lg" className="rounded-full h-14 px-8 text-base bg-purple-600 hover:bg-purple-700 text-white w-full sm:w-auto">
-              Start Creating for Free <ArrowRight className="ml-2 size-5" />
-            </Button>
+            <Show when="signed-in">
+              <Link href="/dashboard" className="w-full sm:w-auto">
+                <Button size="lg" className="rounded-full h-14 px-8 text-base bg-purple-600 hover:bg-purple-700 text-white w-full">
+                  Go to Dashboard <ArrowRight className="ml-2 size-5" />
+                </Button>
+              </Link>
+            </Show>
+            <Show when="signed-out">
+              <Link href="/sign-up" className="w-full sm:w-auto">
+                <Button size="lg" className="rounded-full h-14 px-8 text-base bg-purple-600 hover:bg-purple-700 text-white w-full">
+                  Start Creating for Free <ArrowRight className="ml-2 size-5" />
+                </Button>
+              </Link>
+            </Show>
             <Button size="lg" variant="outline" className="rounded-full h-14 px-8 text-base w-full sm:w-auto group">
               <Play className="mr-2 size-5 group-hover:text-purple-500 transition-colors" /> Watch Demo
             </Button>
@@ -176,9 +201,20 @@ export default function LandingPage() {
               <p className="text-purple-200 text-lg mb-10 max-w-2xl mx-auto">
                 Join thousands of creators who are already saving 20+ hours a week using ShortVidify's AI generation and scheduling.
               </p>
-              <Button size="lg" className="rounded-full h-14 px-10 text-lg bg-white text-purple-900 hover:bg-slate-100 w-full sm:w-auto">
-                Start your 14-day free trial
-              </Button>
+              <Show when="signed-in">
+                <Link href="/dashboard">
+                  <Button size="lg" className="rounded-full h-14 px-10 text-lg bg-white text-purple-900 hover:bg-slate-100 w-full sm:w-auto">
+                    Go to Dashboard
+                  </Button>
+                </Link>
+              </Show>
+              <Show when="signed-out">
+                <Link href="/sign-up">
+                  <Button size="lg" className="rounded-full h-14 px-10 text-lg bg-white text-purple-900 hover:bg-slate-100 w-full sm:w-auto">
+                    Start your 14-day free trial
+                  </Button>
+                </Link>
+              </Show>
               <p className="mt-6 text-sm text-purple-300 flex items-center justify-center gap-2">
                  <CheckCircle2 className="size-4" /> No credit card required
               </p>
