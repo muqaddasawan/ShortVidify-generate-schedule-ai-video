@@ -2,9 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Sparkles, Video, Calendar, ArrowRight, Play, CheckCircle2 } from 'lucide-react';
+import { Sparkles, Video, Calendar, ArrowRight, Play, CheckCircle2, Menu } from 'lucide-react';
 import { Show, UserButton } from '@clerk/nextjs';
 import Link from 'next/link';
+import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 
 export default function LandingPage() {
   return (
@@ -25,20 +26,60 @@ export default function LandingPage() {
             <a href="#pricing" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Pricing</a>
           </div>
           <div className="flex items-center gap-4">
-            <Show when="signed-in">
-              <Link href="/dashboard">
-                <Button variant="ghost" className="font-medium">Dashboard</Button>
-              </Link>
-              <UserButton />
-            </Show>
-            <Show when="signed-out">
-              <Link href="/sign-in">
-                <Button variant="ghost" className="hidden sm:inline-flex">Log in</Button>
-              </Link>
-              <Link href="/sign-up">
-                <Button className="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-6">Get Started</Button>
-              </Link>
-            </Show>
+            {/* Desktop Auths */}
+            <div className="hidden md:flex items-center gap-4">
+              <Show when="signed-in">
+                <Link href="/dashboard">
+                  <Button variant="ghost" className="font-medium">Dashboard</Button>
+                </Link>
+                <UserButton />
+              </Show>
+              <Show when="signed-out">
+                <Link href="/sign-in">
+                  <Button variant="ghost">Log in</Button>
+                </Link>
+                <Link href="/sign-up">
+                  <Button className="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-6">Get Started</Button>
+                </Link>
+              </Show>
+            </div>
+
+            {/* Mobile Menu */}
+            <div className="md:hidden flex items-center gap-4">
+              <Show when="signed-in">
+                <UserButton />
+              </Show>
+              <Sheet>
+                <SheetTrigger className="md:hidden p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors">
+                  <Menu className="h-6 w-6" />
+                </SheetTrigger>
+                <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800">
+                  <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                  <SheetDescription className="sr-only">Menu items for navigation</SheetDescription>
+                  <div className="flex flex-col gap-6 mt-10">
+                    <a href="#features" className="text-lg font-medium hover:text-purple-600 transition-colors">Features</a>
+                    <a href="#how-it-works" className="text-lg font-medium hover:text-purple-600 transition-colors">How it Works</a>
+                    <a href="#pricing" className="text-lg font-medium hover:text-purple-600 transition-colors">Pricing</a>
+                    <hr className="border-slate-200 dark:border-slate-800" />
+                    <Show when="signed-in">
+                      <Link href="/dashboard" className="w-full">
+                        <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">Go to Dashboard</Button>
+                      </Link>
+                    </Show>
+                    <Show when="signed-out">
+                      <div className="flex flex-col gap-3">
+                        <Link href="/sign-in" className="w-full">
+                          <Button variant="outline" className="w-full">Log in</Button>
+                        </Link>
+                        <Link href="/sign-up" className="w-full">
+                          <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">Get Started</Button>
+                        </Link>
+                      </div>
+                    </Show>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </div>
       </nav>

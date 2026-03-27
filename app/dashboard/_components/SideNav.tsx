@@ -43,7 +43,7 @@ export function SideNav() {
   ];
 
   return (
-    <div className="w-64 h-screen shadow-md bg-white flex flex-col justify-between">
+    <div className="w-full md:w-64 h-screen shadow-md bg-white flex flex-col justify-between">
       <div>
         <div className="p-5 flex items-center gap-3 border-b">
           <Image src="/logo.jpg" alt="Logo" width={40} height={40} className="rounded-md" />
